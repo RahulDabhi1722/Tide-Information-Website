@@ -2,6 +2,8 @@
 
 A full-stack application that provides tide information based on geographical coordinates. The application consists of a React frontend and Express.js backend that serves as a proxy to the WorldTides API.
 
+video : https://github.com/user-attachments/assets/f1556049-93ae-4c5f-82aa-d0c998a747a5
+
 ## Project Structure
 
 ```text
