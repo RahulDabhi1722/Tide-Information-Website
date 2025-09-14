@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Tides Information API</title>
+        <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+            line-height: 1.6;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            color: #333;
+        }
+        h1 {
+            color: #0066cc;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 10px;
+        }
+        h2 {
+            color: #0066cc;
+            margin-top: 30px;
+        }
+        code {
+            background-color: #f5f5f5;
+            padding: 2px 5px;
+            border-radius: 3px;
+            font-family: 'Courier New', Courier, monospace;
+        }
+        pre {
+            background-color: #f5f5f5;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+        }
+        .endpoint {
+            margin-top: 20px;
+            border: 1px solid #ddd;
+            padding: 15px;
+            border-radius: 5px;
+            background-color: #f9f9f9;
+        }
+        .example {
+            margin-top: 10px;
+        }
+        .note {
+            background-color: #ffffd9;
+            padding: 10px;
+            border-left: 4px solid #e7c000;
+            margin: 15px 0;
+        }
+        .error {
+            background-color: #ffebee;
+            padding: 10px;
+            border-left: 4px solid #f44336;
+            margin: 15px 0;
+        }
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            margin: 15px 0;
+        }
+        th, td {
+            padding: 8px;
+            text-align: left;
+            border: 1px solid #ddd;
+        }
+        th {
+            background-color: #f2f2f2;
+        }
+    </style>
+    </head>
+    <body>
+        <h1>Tides Information API</h1>
+        <p>Welcome to the Tides Information API. This service provides tide data
+            for specific geographical locations.</p>
+
+        <div class="note">
+            <strong>Note:</strong> This is an API server. For the frontend
+            interface, please use the React application.
+        </div>
+
+        <h2>Available Endpoints</h2>
+
+        <div class="endpoint">
+            <h3>Get Tide Data</h3>
+            <p><strong>Endpoint:</strong> <code>/api/tides</code></p>
+            <p><strong>Method:</strong> GET</p>
+            <p><strong>Description:</strong> Returns tide information for a
+                specific geographical location.</p>
+
+            <h4>Required Parameters</h4>
+            <table>
+                <tr>
+                    <th>Parameter</th>
+                    <th>Type</th>
+                    <th>Description</th>
+                </tr>
+                <tr>
+                    <td>lat</td>
+                    <td>Number</td>
+                    <td>Latitude coordinate (-90 to 90)</td>
+                </tr>
+                <tr>
+                    <td>lon</td>
+                    <td>Number</td>
+                    <td>Longitude coordinate (-180 to 180)</td>
+                </tr>
+            </table>
+
+            <div class="example">
+                <p><strong>Example Request:</strong></p>
+                <pre><a href="/api/tides?lat=25.7907&lon=-80.1300">/api/tides?lat=25.7907&lon=-80.1300</a></pre>
+            </div>
+        </div>
+
+        <div class="endpoint">
+            <h3>Health Check</h3>
+            <p><strong>Endpoint:</strong> <code>/api/health</code></p>
+            <p><strong>Method:</strong> GET</p>
+            <p><strong>Description:</strong> Returns the current health status
+                of the API and its components.</p>
+
+            <div class="example">
+                <p><strong>Example Request:</strong></p>
+                <pre><a href="/api/health">/api/health</a></pre>
+            </div>
+        </div>
+
+        <div class="error">
+            <p><strong>Common Error:</strong> If you're seeing
+                "Latitude and longitude are required" when accessing
+                <code>/api/tides</code>, make sure to include both query
+                parameters as shown in the example above.</p>
+        </div>
+
+        <h2>Rate Limiting</h2>
+        <p>To protect the service, rate limiting is applied:</p>
+        <ul>
+            <li>General API: 100 requests per 15 minutes per IP address</li>
+            <li>Tide Data: 50 requests per hour per IP address</li>
+        </ul>
+
+        <h2>Documentation</h2>
+        <p>For more detailed API documentation, please refer to the <a
+                href="https://github.com/yourusername/tides-information/blob/main/backend/API_DOCS.md">API_DOCS.md</a>
+            file in the project repository.</p>
+
+        <footer
+            style="margin-top: 50px; border-top: 1px solid #eee; padding-top: 20px; text-align: center;">
+            <p>Tides Information API &copy; 2025</p>
+        </footer>
+    </body>
+</html>
